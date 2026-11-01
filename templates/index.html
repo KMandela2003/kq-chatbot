@@ -4,16 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kenya Airways - AI Assistant</title>
+    <!-- Google Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
             --kq-red: #C8102E;
-            --kq-red-hover: #A00C24;
+            --kq-red-hover: #E01435;
             --kq-gold: #D4AF37;
-            --kq-dark: #090D12;
-            --kq-card-bg: rgba(22, 27, 34, 0.85);
-            --kq-border: rgba(255, 255, 255, 0.12);
-            --text-primary: #F0F6FC;
-            --text-secondary: #8B949E;
+            --kq-dark: #070A0E;
+            --kq-card-bg: rgba(18, 24, 33, 0.75);
+            --kq-border: rgba(255, 255, 255, 0.14);
+            --text-primary: #F3F4F6;
+            --text-secondary: #9CA3AF;
             --staff-accent: #2563EB;
             --success-green: #2EA043;
         }
@@ -22,11 +27,14 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         body {
-            background-color: var(--kq-dark);
+            background: radial-gradient(circle at top right, rgba(200, 16, 46, 0.15), transparent 40%),
+                        linear-gradient(to bottom, rgba(7, 10, 14, 0.85), rgba(7, 10, 14, 0.95)),
+                        url('https://images.unsplash.com/photo-1542296332-2e4473faf563?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
             color: var(--text-primary);
             display: flex;
             flex-direction: column;
@@ -36,102 +44,108 @@
 
         /* Header / Brand Bar */
         header {
-            background: rgba(13, 17, 23, 0.95);
+            background: rgba(13, 17, 23, 0.85);
             border-bottom: 1px solid var(--kq-border);
-            padding: 12px 24px;
+            padding: 14px 28px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
         }
 
         .brand-container {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .kq-logo {
-            width: 38px;
-            height: 38px;
-            background: linear-gradient(135deg, var(--kq-red), #800014);
-            border-radius: 8px;
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--kq-red), #7A0010);
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
             color: #FFF;
-            font-size: 16px;
-            letter-spacing: 1px;
-            box-shadow: 0 2px 8px rgba(200, 16, 46, 0.4);
+            font-size: 18px;
+            letter-spacing: 1.5px;
+            box-shadow: 0 0 15px rgba(200, 16, 46, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         .brand-title {
-            font-size: 1.1rem;
+            font-size: 1.25rem;
             font-weight: 700;
             letter-spacing: 0.5px;
         }
 
         .brand-subtitle {
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             color: var(--kq-gold);
             font-weight: 600;
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .auth-nav-btn {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid var(--kq-border);
             color: var(--text-primary);
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 0.85rem;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            backdrop-filter: blur(8px);
         }
 
         .auth-nav-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
         }
 
         /* Mode / Tab Switcher Bar */
         .tab-switcher-container {
             display: flex;
             justify-content: center;
-            padding: 12px 24px 0 24px;
-            background: #0d1117;
+            padding: 16px 24px 0 24px;
         }
 
         .tab-group {
             display: flex;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 4px;
-            border-radius: 12px;
+            background: rgba(13, 17, 23, 0.75);
+            padding: 5px;
+            border-radius: 14px;
             border: 1px solid var(--kq-border);
             width: 100%;
-            max-width: 500px;
+            max-width: 520px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
 
         .tab-btn {
             flex: 1;
-            padding: 10px 16px;
+            padding: 10px 18px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             background: transparent;
             color: var(--text-secondary);
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             cursor: pointer;
             transition: all 0.25s ease;
             display: flex;
@@ -141,15 +155,15 @@
         }
 
         .tab-btn.active[data-role="passenger"] {
-            background: var(--kq-red);
+            background: linear-gradient(135deg, var(--kq-red), #9E0B22);
             color: #FFFFFF;
-            box-shadow: 0 2px 10px rgba(200, 16, 46, 0.3);
+            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.4);
         }
 
         .tab-btn.active[data-role="staff"] {
-            background: var(--staff-accent);
+            background: linear-gradient(135deg, var(--staff-accent), #1E40AF);
             color: #FFFFFF;
-            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
         }
 
         /* Staff Authentication Banner */
@@ -157,59 +171,71 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(37, 99, 235, 0.1);
-            border: 1px solid rgba(37, 99, 235, 0.3);
-            border-radius: 10px;
-            padding: 10px 16px;
+            background: rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(37, 99, 235, 0.35);
+            border-radius: 12px;
+            padding: 12px 18px;
             margin-bottom: 12px;
+            backdrop-filter: blur(8px);
         }
 
         .staff-auth-inputs {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             align-items: center;
         }
 
         .staff-id-input {
-            background: rgba(13, 17, 23, 0.8);
+            background: rgba(13, 17, 23, 0.85);
             border: 1px solid var(--kq-border);
-            border-radius: 6px;
-            padding: 6px 12px;
+            border-radius: 8px;
+            padding: 8px 14px;
             color: #FFF;
-            font-size: 0.85rem;
-            width: 130px;
+            font-size: 0.88rem;
+            width: 140px;
             text-transform: uppercase;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .staff-id-input:focus {
+            border-color: var(--staff-accent);
         }
 
         .auth-btn {
             background: var(--staff-accent);
             color: white;
             border: none;
-            border-radius: 6px;
-            padding: 6px 12px;
-            font-size: 0.82rem;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .auth-btn:hover {
+            background: #1D4ED8;
         }
 
         .verified-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            color: #58A6FF;
-            font-size: 0.85rem;
+            color: #60A5FA;
+            font-size: 0.88rem;
             font-weight: 600;
         }
 
         /* Workspace & Chat Containers */
         main {
             flex: 1;
-            max-width: 900px;
+            max-width: 950px;
             width: 100%;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            padding: 16px;
+            padding: 16px 20px;
             overflow: hidden;
             position: relative;
         }
@@ -219,7 +245,7 @@
             flex-direction: column;
             flex: 1;
             overflow-y: auto;
-            padding-right: 6px;
+            padding-right: 8px;
             gap: 16px;
         }
 
@@ -231,7 +257,7 @@
         .message-row {
             display: flex;
             flex-direction: column;
-            max-width: 80%;
+            max-width: 82%;
             animation: fadeIn 0.25s ease-in-out;
         }
 
@@ -244,34 +270,37 @@
         }
 
         .bubble {
-            padding: 12px 16px;
-            border-radius: 14px;
-            font-size: 0.95rem;
-            line-height: 1.5;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 0.98rem;
+            line-height: 1.55;
             word-wrap: break-word;
             white-space: pre-wrap;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
         }
 
         .message-row.user .bubble {
-            background: #21262D;
+            background: linear-gradient(135deg, #1F2937, #111827);
             color: #FFF;
-            border-bottom-right-radius: 2px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom-right-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .message-row.assistant .bubble {
             background: var(--kq-card-bg);
             border: 1px solid var(--kq-border);
-            border-bottom-left-radius: 2px;
+            backdrop-filter: blur(12px);
+            border-bottom-left-radius: 4px;
         }
 
         /* Telemetry Metadata Tag */
         .telemetry-tag {
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             color: var(--text-secondary);
-            margin-top: 4px;
+            margin-top: 6px;
             display: flex;
-            gap: 10px;
+            gap: 12px;
+            padding-left: 4px;
         }
 
         .telemetry-tag span {
@@ -282,72 +311,82 @@
         /* Suggestions Bar */
         .suggestions-bar {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             overflow-x: auto;
-            padding: 10px 0;
+            padding: 12px 0 6px 0;
             margin-top: auto;
         }
 
         .chip {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(13, 17, 23, 0.7);
             border: 1px solid var(--kq-border);
             color: var(--text-primary);
-            padding: 8px 14px;
+            padding: 9px 16px;
             border-radius: 20px;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             white-space: nowrap;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(8px);
         }
 
         .chip:hover {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(200, 16, 46, 0.2);
+            border-color: var(--kq-red);
+            transform: translateY(-1px);
         }
 
         /* Input Controls Area */
         .input-area {
             display: flex;
-            gap: 10px;
-            padding-top: 8px;
+            gap: 12px;
+            padding-top: 10px;
         }
 
         .chat-input {
             flex: 1;
-            background: rgba(22, 27, 34, 0.9);
+            background: rgba(13, 17, 23, 0.85);
             border: 1px solid var(--kq-border);
-            border-radius: 10px;
-            padding: 14px;
+            border-radius: 14px;
+            padding: 16px;
             color: #FFF;
-            font-size: 0.95rem;
+            font-size: 0.98rem;
             outline: none;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.25s, box-shadow 0.25s;
         }
 
         .chat-input:focus {
             border-color: var(--kq-red);
+            box-shadow: 0 0 15px rgba(200, 16, 46, 0.25);
         }
 
         .send-btn {
-            background: var(--kq-red);
+            background: linear-gradient(135deg, var(--kq-red), #9E0B22);
             color: white;
             border: none;
-            border-radius: 10px;
-            padding: 0 20px;
+            border-radius: 14px;
+            padding: 0 24px;
             font-weight: 600;
+            font-size: 0.95rem;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
         }
 
         .send-btn:hover {
-            background: var(--kq-red-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(200, 16, 46, 0.45);
         }
 
         .staff-badge {
-            font-size: 0.72rem;
-            background: rgba(37, 99, 235, 0.2);
+            font-size: 0.75rem;
+            background: rgba(37, 99, 235, 0.25);
             color: #60A5FA;
             border: 1px solid rgba(37, 99, 235, 0.4);
-            padding: 2px 8px;
+            padding: 4px 10px;
             border-radius: 12px;
+            font-weight: 600;
         }
 
         /* Auth Modal Styling */
@@ -358,21 +397,21 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(9, 13, 18, 0.85);
-            backdrop-filter: blur(8px);
+            background: rgba(5, 7, 10, 0.85);
+            backdrop-filter: blur(12px);
             z-index: 1000;
             align-items: center;
             justify-content: center;
         }
 
         .auth-modal-card {
-            background: #161B22;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 14px;
+            background: rgba(18, 24, 33, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px;
             width: 90%;
-            max-width: 420px;
-            padding: 28px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            max-width: 440px;
+            padding: 32px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
             animation: fadeIn 0.2s ease-out;
         }
 
@@ -380,31 +419,31 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .modal-close-btn {
             background: none;
             border: none;
             color: var(--text-secondary);
-            font-size: 1.4rem;
+            font-size: 1.6rem;
             cursor: pointer;
         }
 
         .modal-toggle-group {
             display: flex;
             gap: 8px;
-            margin-bottom: 16px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 4px;
-            border-radius: 8px;
+            margin-bottom: 20px;
+            background: rgba(13, 17, 23, 0.8);
+            padding: 5px;
+            border-radius: 10px;
         }
 
         .modal-toggle-btn {
             flex: 1;
-            padding: 8px;
+            padding: 10px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             background: transparent;
             color: var(--text-secondary);
             font-weight: 600;
@@ -415,18 +454,18 @@
         .auth-input-group {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 14px;
+            margin-bottom: 20px;
         }
 
         .auth-field {
-            background: #0D1117;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            padding: 12px;
+            background: rgba(13, 17, 23, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 14px;
             color: #FFF;
             outline: none;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
 
         .auth-field:focus {
@@ -435,18 +474,20 @@
 
         .auth-submit-btn {
             width: 100%;
-            background: var(--kq-red);
+            background: linear-gradient(135deg, var(--kq-red), #9E0B22);
             color: #FFF;
             border: none;
-            border-radius: 8px;
-            padding: 12px;
+            border-radius: 10px;
+            padding: 14px;
             font-weight: 600;
+            font-size: 1rem;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
@@ -527,7 +568,7 @@
     <div id="authModal" class="auth-modal-overlay">
         <div class="auth-modal-card">
             <div class="modal-header">
-                <h3 id="authModalTitle" style="color:#F0F6FC; font-size:1.2rem;">Passenger Login</h3>
+                <h3 id="authModalTitle" style="color:#F0F6FC; font-size:1.25rem;">Passenger Login</h3>
                 <button onclick="closeAuthModal()" class="modal-close-btn">&times;</button>
             </div>
 
@@ -554,7 +595,7 @@
     <script>
         let currentRole = 'passenger';
         let verifiedStaffId = null;
-        let authMode = 'login'; // 'login' or 'register'
+        let authMode = 'login';
         let currentUser = null;
 
         const suggestions = {
@@ -582,16 +623,18 @@
 
         function setAuthMode(mode) {
             authMode = mode;
-            const accentColor = currentRole === 'passenger' ? '#C8102E' : '#2563EB';
+            const accentGradient = currentRole === 'passenger' 
+                ? 'linear-gradient(135deg, #C8102E, #9E0B22)' 
+                : 'linear-gradient(135deg, #2563EB, #1E40AF)';
             
-            document.getElementById('tabLoginBtn').style.background = mode === 'login' ? accentColor : 'transparent';
+            document.getElementById('tabLoginBtn').style.background = mode === 'login' ? accentGradient : 'transparent';
             document.getElementById('tabLoginBtn').style.color = mode === 'login' ? '#FFF' : '#8B949E';
             
-            document.getElementById('tabRegisterBtn').style.background = mode === 'register' ? accentColor : 'transparent';
+            document.getElementById('tabRegisterBtn').style.background = mode === 'register' ? accentGradient : 'transparent';
             document.getElementById('tabRegisterBtn').style.color = mode === 'register' ? '#FFF' : '#8B949E';
             
             document.getElementById('registerFields').style.display = mode === 'register' ? 'flex' : 'none';
-            document.getElementById('authSubmitBtn').style.background = accentColor;
+            document.getElementById('authSubmitBtn').style.background = accentGradient;
             document.getElementById('authSubmitBtn').innerText = mode === 'login' ? 'Sign In' : 'Create Account';
             
             const titlePrefix = currentRole === 'passenger' ? 'Passenger' : 'Staff Ops';
@@ -681,11 +724,11 @@
 
             if (role === 'passenger') {
                 inputEl.placeholder = "Ask about baggage allowance, flight status, bookings...";
-                sendBtn.style.background = 'var(--kq-red)';
+                sendBtn.style.background = 'linear-gradient(135deg, var(--kq-red), #9E0B22)';
                 badgeEl.innerHTML = '';
             } else {
                 inputEl.placeholder = "Query shift rosters, staff duties, internal schedules...";
-                sendBtn.style.background = 'var(--staff-accent)';
+                sendBtn.style.background = 'linear-gradient(135deg, var(--staff-accent), #1E40AF)';
                 badgeEl.innerHTML = '<span class="staff-badge">Staff Mode Active</span>';
             }
 

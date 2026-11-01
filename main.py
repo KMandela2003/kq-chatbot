@@ -6,6 +6,7 @@ import time
 import uuid
 from pathlib import Path
 from typing import Dict, Any, Optional
+from database import SessionLocal, StaffMember, ShiftRoster, PassengerUser
 
 import httpx
 from fastapi import FastAPI, Request, HTTPException, Depends
@@ -320,3 +321,69 @@ async def api_logs():
     with get_sqlite_conn() as conn:
         rows = conn.execute("SELECT * FROM interaction_logs ORDER BY timestamp DESC LIMIT 100").fetchall()
         return [dict(r) for r in rows]
+
+# --- Auth Pydantic Schemas ---
+class RegisterPayload(BaseModel):
+    role: str = Field(..., pattern="^(passenger|staff)$")
+    full_name: str
+    email: Optional[str] = None
+    staff_id: Optional[str] = None
+    password: str
+    frequent_flyer_number: Optional[str] = None
+
+class LoginPayload(BaseModel):
+    role: str = Field(..., pattern="^(passenger|staff)$")
+    identifier: str
+    password: str
+
+# --- Auth Endpoints ---
+@app.post("/api/auth/register")
+async def register_user(payload: RegisterPayload, db: Session = Depends(get_db)):
+    if payload.role == "passenger":
+        if not payload.email:
+            raise HTTPException(status_code=400, detail="Email is required for passenger registration.")
+        existing = db.query(PassengerUser).filter(PassengerUser.email == payload.email.lower()).first()
+        if existing:
+            raise HTTPException(status_code=400, detail="Passenger account with this email already exists.")
+        
+        new_user = PassengerUser(
+            email=payload.email.lower(),
+            full_name=payload.full_name,
+            password_hash=payload.password,
+            frequent_flyer_number=payload.frequent_flyer_number
+        )
+        db.add(new_user)
+        db.commit()
+        return {"status": "success", "message": "Passenger registered successfully!", "name": payload.full_name}
+
+    elif payload.role == "staff":
+        if not payload.staff_id:
+            raise HTTPException(status_code=400, detail="Staff ID is required for staff registration.")
+        existing = db.query(StaffMember).filter(StaffMember.staff_id == payload.staff_id.upper()).first()
+        if existing:
+            raise HTTPException(status_code=400, detail="Staff ID already registered.")
+        
+        new_staff = StaffMember(
+            staff_id=payload.staff_id.upper(),
+            full_name=payload.full_name,
+            department="General Operations",
+            role="Staff Member",
+            password_hash=payload.password
+        )
+        db.add(new_staff)
+        db.commit()
+        return {"status": "success", "message": "Staff account registered successfully!", "name": payload.full_name}
+
+@app.post("/api/auth/login")
+async def login_user(payload: LoginPayload, db: Session = Depends(get_db)):
+    if payload.role == "passenger":
+        user = db.query(PassengerUser).filter(PassengerUser.email == payload.identifier.lower()).first()
+        if not user or user.password_hash != payload.password:
+            raise HTTPException(status_code=401, detail="Invalid email or password.")
+        return {"status": "success", "name": user.full_name, "identifier": user.email}
+
+    elif payload.role == "staff":
+        staff = db.query(StaffMember).filter(StaffMember.staff_id == payload.identifier.upper()).first()
+        if not staff or staff.password_hash != payload.password:
+            raise HTTPException(status_code=401, detail="Invalid Staff ID or password.")
+        return {"status": "success", "name": staff.full_name, "identifier": staff.staff_id}    

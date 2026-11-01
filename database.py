@@ -1,33 +1,39 @@
 import datetime
-from sqlalchemy import create_engine, Column, Integer, String, Boolean, DateTime, ForeignKey
+from sqlalchemy import create_engine, Column, Integer, String, Boolean, ForeignKey
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 
-# SQLite Database URL (creates kq_chatbot.db in project root)
 SQLALCHEMY_DATABASE_URL = "sqlite:///./kq_chatbot.db"
 
 engine = create_engine(
     SQLALCHEMY_DATABASE_URL, 
-    connect_args={"check_same_thread": False}  # Required for SQLite in FastAPI
+    connect_args={"check_same_thread": False}
 )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
-
-# ---------------------------------------------------------
-# Database Models
-# ---------------------------------------------------------
 
 class StaffMember(Base):
     __tablename__ = "staff_members"
 
     id = Column(Integer, primary_key=True, index=True)
     staff_id = Column(String, unique=True, index=True, nullable=False) # e.g., KQ-8842
-    full_name = Column(String, nullable=False)                         # e.g., Jane Doe
-    department = Column(String, nullable=False)                        # e.g., Ground Ops, Cabin Crew
-    role = Column(String, nullable=False)                              # e.g., Flight Attendant, Duty Manager
+    full_name = Column(String, nullable=False)                         
+    department = Column(String, nullable=False)                        
+    role = Column(String, nullable=False)                              
+    password_hash = Column(String, nullable=False, default="kq2026")    # Default seed password
     is_active = Column(Boolean, default=True)
 
     rosters = relationship("ShiftRoster", back_populates="staff_member")
+
+
+class PassengerUser(Base):
+    __tablename__ = "passenger_users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String, unique=True, index=True, nullable=False)
+    full_name = Column(String, nullable=False)
+    password_hash = Column(String, nullable=False)
+    frequent_flyer_number = Column(String, nullable=True)
 
 
 class ShiftRoster(Base):
@@ -35,26 +41,24 @@ class ShiftRoster(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     staff_id = Column(String, ForeignKey("staff_members.staff_id"), nullable=False)
-    shift_date = Column(String, nullable=False)                         # e.g., 2026-10-30
-    shift_time = Column(String, nullable=False)                         # e.g., 06:00 AM - 02:00 PM
-    assigned_flight = Column(String, nullable=True)                     # e.g., KQ100
-    location = Column(String, nullable=False)                            # e.g., Terminal 1A Gate 4
-    duty_summary = Column(String, nullable=False)                       # e.g., Boarding & Passenger Clearance
+    shift_date = Column(String, nullable=False)                         
+    shift_time = Column(String, nullable=False)                         
+    assigned_flight = Column(String, nullable=True)                     
+    location = Column(String, nullable=False)                            
+    duty_summary = Column(String, nullable=False)                       
 
     staff_member = relationship("StaffMember", back_populates="rosters")
 
 
-# Helper function to create all tables and populate initial mock data
 def init_db():
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     
-    # Check if seed data exists
     if not db.query(StaffMember).first():
         sample_staff = [
-            StaffMember(staff_id="KQ-8842", full_name="Nicholas Nyukuri", department="Flight Operations", role="Lead Dispatcher"),
-            StaffMember(staff_id="KQ-1009", full_name="Amina Mohamed", department="Ground Handling", role="Gate Supervisor"),
-            StaffMember(staff_id="KQ-5521", full_name="Kevin Mandela", department="Engineering", role="Avionics Technician"),
+            StaffMember(staff_id="KQ-8842", full_name="Nicholas Nyukuri", department="Flight Operations", role="Lead Dispatcher", password_hash="kq2026"),
+            StaffMember(staff_id="KQ-1009", full_name="Amina Mohamed", department="Ground Handling", role="Gate Supervisor", password_hash="kq2026"),
+            StaffMember(staff_id="KQ-5521", full_name="Kevin Mandela", department="Engineering", role="Avionics Technician", password_hash="kq2026"),
         ]
         db.add_all(sample_staff)
         db.commit()
