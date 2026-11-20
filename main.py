@@ -222,7 +222,8 @@ async def api_chat(payload: ChatPayload, db: Session = Depends(get_db)):
 
     # 2. Staff Mode Security Guardrail & Roster Queries
     elif role == "staff":
-        if any(term in msg for term in ["shift", "roster", "schedule", "duty"]):
+        is_swap_query = any(term in msg for term in ["swap", "exchange", "trade", "cover"])
+        if not is_swap_query and any(term in msg for term in ["shift", "roster", "schedule", "duty"]):
             if not staff_id:
                 response_text = "🔑 Access Denied: Please enter and verify a valid Staff ID (e.g., KQ-8842) in the top bar before requesting internal operations."
                 intent_id = "authentication_required"
@@ -258,7 +259,6 @@ async def api_chat(payload: ChatPayload, db: Session = Depends(get_db)):
             confidence = cls_conf
             intent_label = INTENT_BY_ID.get(intent_id, {}).get("label", "General Query")
             response_text = INTENT_BY_ID.get(intent_id, {}).get("response", f"Processed staff query: '{payload.message}'.")
-
     # 3. Passenger Mode Handling (NLP Model Classification & Guardrails)
     else:
         # Check Guardrail for passenger trying to access staff info
