@@ -15,7 +15,7 @@
             --kq-red-hover: #E01435;
             --kq-gold: #D4AF37;
             --kq-dark: #070A0E;
-            --kq-card-bg: rgba(18, 24, 33, 0.75);
+            --kq-card-bg: rgba(18, 24, 33, 0.82);
             --kq-border: rgba(255, 255, 255, 0.14);
             --text-primary: #F3F4F6;
             --text-secondary: #9CA3AF;
@@ -31,8 +31,8 @@
         }
 
         body {
-            background: radial-gradient(circle at top right, rgba(200, 16, 46, 0.15), transparent 40%),
-                        linear-gradient(to bottom, rgba(7, 10, 14, 0.85), rgba(7, 10, 14, 0.95)),
+            background: radial-gradient(circle at top right, rgba(200, 16, 46, 0.18), transparent 45%),
+                        linear-gradient(to bottom, rgba(7, 10, 14, 0.85), rgba(7, 10, 14, 0.96)),
                         url('https://images.unsplash.com/photo-1542296332-2e4473faf563?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed;
             background-size: cover;
             color: var(--text-primary);
@@ -42,7 +42,202 @@
             overflow: hidden;
         }
 
-        /* Header / Brand Bar */
+        /* =========================================================
+           GATEKEEPER LANDING / AUTH SCREEN
+           ========================================================= */
+        #authGateScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at 20% 20%, rgba(200, 16, 46, 0.22), transparent 50%),
+                        linear-gradient(135deg, rgba(7, 10, 14, 0.88), rgba(7, 10, 14, 0.96));
+            backdrop-filter: blur(14px);
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        #authGateScreen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .gate-card {
+            background: rgba(16, 21, 29, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 22px;
+            width: 100%;
+            max-width: 460px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        .gate-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .gate-logo {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, var(--kq-red), #7A0010);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #FFF;
+            font-size: 22px;
+            letter-spacing: 1.5px;
+            box-shadow: 0 4px 20px rgba(200, 16, 46, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            margin-bottom: 14px;
+        }
+
+        .gate-brand h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .gate-brand p {
+            font-size: 0.85rem;
+            color: var(--kq-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-top: 4px;
+        }
+
+        /* Role Selector inside Gatekeeper */
+        .gate-role-switch {
+            display: flex;
+            background: rgba(9, 13, 18, 0.9);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--kq-border);
+            margin-bottom: 16px;
+        }
+
+        .gate-role-btn {
+            flex: 1;
+            padding: 9px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .gate-role-btn.active[data-role="passenger"] {
+            background: var(--kq-red);
+            color: #FFF;
+        }
+
+        .gate-role-btn.active[data-role="staff"] {
+            background: var(--staff-accent);
+            color: #FFF;
+        }
+
+        /* Sign In / Sign Up Tabs */
+        .modal-toggle-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--kq-border);
+            padding-bottom: 10px;
+        }
+
+        .modal-toggle-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-toggle-btn.active {
+            color: #FFF;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .auth-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .auth-field {
+            background: rgba(9, 13, 18, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 13px 15px;
+            color: #FFF;
+            outline: none;
+            font-size: 0.94rem;
+            transition: border-color 0.2s;
+        }
+
+        .auth-field:focus {
+            border-color: var(--kq-gold);
+        }
+
+        .auth-error-msg {
+            color: #F87171;
+            font-size: 0.84rem;
+            margin-bottom: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--kq-red), #9E0B22);
+            color: #FFF;
+            border: none;
+            border-radius: 11px;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(200, 16, 46, 0.35);
+        }
+
+        .auth-submit-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           MAIN CHAT WORKSPACE (HIDDEN UNTIL AUTHENTICATED)
+           ========================================================= */
+        #appWorkspace {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+        }
+
+        #appWorkspace.unlocked {
+            display: flex;
+        }
+
         header {
             background: rgba(13, 17, 23, 0.85);
             border-bottom: 1px solid var(--kq-border);
@@ -93,29 +288,37 @@
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
 
-        .auth-nav-btn {
+        .user-pill {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid var(--kq-border);
             color: var(--text-primary);
-            padding: 8px 18px;
+            padding: 7px 15px;
             border-radius: 20px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
             display: flex;
             align-items: center;
-            gap: 8px;
-            backdrop-filter: blur(8px);
+            gap: 7px;
         }
 
-        .auth-nav-btn:hover {
-            background: rgba(255, 255, 255, 0.18);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-1px);
+        .logout-btn {
+            background: rgba(200, 16, 46, 0.15);
+            border: 1px solid rgba(200, 16, 46, 0.4);
+            color: #FCA5A5;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: var(--kq-red);
+            color: #FFF;
         }
 
         /* Mode / Tab Switcher Bar */
@@ -134,7 +337,6 @@
             width: 100%;
             max-width: 520px;
             backdrop-filter: blur(12px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
 
         .tab-btn {
@@ -195,11 +397,6 @@
             width: 140px;
             text-transform: uppercase;
             outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .staff-id-input:focus {
-            border-color: var(--staff-accent);
         }
 
         .auth-btn {
@@ -211,11 +408,6 @@
             font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .auth-btn:hover {
-            background: #1D4ED8;
         }
 
         .verified-badge {
@@ -237,7 +429,6 @@
             flex-direction: column;
             padding: 16px 20px;
             overflow: hidden;
-            position: relative;
         }
 
         .chat-panel {
@@ -253,7 +444,6 @@
             display: flex;
         }
 
-        /* Message Bubbles */
         .message-row {
             display: flex;
             flex-direction: column;
@@ -293,7 +483,6 @@
             border-bottom-left-radius: 4px;
         }
 
-        /* Telemetry Metadata Tag */
         .telemetry-tag {
             font-size: 0.74rem;
             color: var(--text-secondary);
@@ -308,7 +497,6 @@
             font-weight: 600;
         }
 
-        /* Suggestions Bar */
         .suggestions-bar {
             display: flex;
             gap: 10px;
@@ -336,7 +524,6 @@
             transform: translateY(-1px);
         }
 
-        /* Input Controls Area */
         .input-area {
             display: flex;
             gap: 12px;
@@ -353,12 +540,10 @@
             font-size: 0.98rem;
             outline: none;
             backdrop-filter: blur(10px);
-            transition: border-color 0.25s, box-shadow 0.25s;
         }
 
         .chat-input:focus {
             border-color: var(--kq-red);
-            box-shadow: 0 0 15px rgba(200, 16, 46, 0.25);
         }
 
         .send-btn {
@@ -370,13 +555,7 @@
             font-weight: 600;
             font-size: 0.95rem;
             cursor: pointer;
-            transition: all 0.25s ease;
             box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
-        }
-
-        .send-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(200, 16, 46, 0.45);
         }
 
         .staff-badge {
@@ -389,103 +568,6 @@
             font-weight: 600;
         }
 
-        /* Auth Modal Styling */
-        .auth-modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(5, 7, 10, 0.85);
-            backdrop-filter: blur(12px);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .auth-modal-card {
-            background: rgba(18, 24, 33, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 18px;
-            width: 90%;
-            max-width: 440px;
-            padding: 32px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-            animation: fadeIn 0.2s ease-out;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-
-        .modal-close-btn {
-            background: none;
-            border: none;
-            color: var(--text-secondary);
-            font-size: 1.6rem;
-            cursor: pointer;
-        }
-
-        .modal-toggle-group {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
-            background: rgba(13, 17, 23, 0.8);
-            padding: 5px;
-            border-radius: 10px;
-        }
-
-        .modal-toggle-btn {
-            flex: 1;
-            padding: 10px;
-            border: none;
-            border-radius: 8px;
-            background: transparent;
-            color: var(--text-secondary);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .auth-input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .auth-field {
-            background: rgba(13, 17, 23, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            padding: 14px;
-            color: #FFF;
-            outline: none;
-            font-size: 0.95rem;
-        }
-
-        .auth-field:focus {
-            border-color: var(--kq-gold);
-        }
-
-        .auth-submit-btn {
-            width: 100%;
-            background: linear-gradient(135deg, var(--kq-red), #9E0B22);
-            color: #FFF;
-            border: none;
-            border-radius: 10px;
-            padding: 14px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
-        }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
@@ -494,108 +576,135 @@
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="brand-container">
-            <div class="kq-logo">KQ</div>
-            <div>
-                <div class="brand-title">Kenya Airways</div>
-                <div class="brand-subtitle">The Pride of Africa — AI Assistant</div>
-            </div>
-        </div>
-        <div class="nav-actions">
-            <div id="roleIndicatorBadge"></div>
-            <button onclick="openAuthModal()" id="authNavBtn" class="auth-nav-btn">
-                👤 <span id="authBtnText">Sign In / Register</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Role Switcher Tabs -->
-    <div class="tab-switcher-container">
-        <div class="tab-group">
-            <button class="tab-btn active" data-role="passenger" onclick="switchTab('passenger')">
-                ✈️ Passenger Support
-            </button>
-            <button class="tab-btn" data-role="staff" onclick="switchTab('staff')">
-                🛡️ Internal Staff Ops
-            </button>
-        </div>
-    </div>
-
-    <!-- Main Active Workspace -->
-    <main>
-        <!-- Passenger Chat Panel -->
-        <div id="passengerPanel" class="chat-panel active">
-            <div class="message-row assistant">
-                <div class="bubble">
-                    Jambo! 👋 Welcome to Kenya Airways Customer Care. How can I assist you with your flights, baggage allowance, or bookings today?
-                </div>
-            </div>
-        </div>
-
-        <!-- Staff Chat Panel -->
-        <div id="staffPanel" class="chat-panel">
-            <!-- Staff Identification Banner -->
-            <div class="staff-auth-banner">
-                <div id="authStatusText" class="verified-badge">
-                    <span>⚠️ Unverified Staff Session</span>
-                </div>
-                <div class="staff-auth-inputs">
-                    <input type="text" id="staffIdInput" class="staff-id-input" placeholder="e.g. KQ-8842" />
-                    <button class="auth-btn" onclick="verifyStaffId()">Verify ID</button>
-                </div>
+    <!-- =========================================================
+         1. MANDATORY SIGN IN / SIGN UP GATEKEEPER SCREEN
+         ========================================================= -->
+    <div id="authGateScreen">
+        <div class="gate-card">
+            <div class="gate-brand">
+                <div class="gate-logo">KQ</div>
+                <h1>Kenya Airways</h1>
+                <p>The Pride of Africa — Digital Portal</p>
             </div>
 
-            <div class="message-row assistant">
-                <div class="bubble" id="staffGreeting">
-                    Staff Ops Mode Active. 🔒 Please verify your Staff ID above to access shift rosters, ground schedules, and internal duty assignments.
-                </div>
-            </div>
-        </div>
-
-        <!-- Quick Suggestions Chips -->
-        <div class="suggestions-bar" id="suggestionsContainer"></div>
-
-        <!-- Input Box Area -->
-        <div class="input-area">
-            <input type="text" id="userInput" class="chat-input" placeholder="Ask about baggage, flight status, bookings..." onkeypress="handleKeyPress(event)" />
-            <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
-        </div>
-    </main>
-
-    <!-- Auth Modal Overlay -->
-    <div id="authModal" class="auth-modal-overlay">
-        <div class="auth-modal-card">
-            <div class="modal-header">
-                <h3 id="authModalTitle" style="color:#F0F6FC; font-size:1.25rem;">Passenger Login</h3>
-                <button onclick="closeAuthModal()" class="modal-close-btn">&times;</button>
+            <!-- Role Switcher (Passenger vs Staff) -->
+            <div class="gate-role-switch">
+                <button type="button" class="gate-role-btn active" data-role="passenger" onclick="setGateRole('passenger')">
+                    ✈️ Passenger Portal
+                </button>
+                <button type="button" class="gate-role-btn" data-role="staff" onclick="setGateRole('staff')">
+                    🛡️ Staff Operations
+                </button>
             </div>
 
+            <!-- Sign In / Sign Up Mode Toggle -->
             <div class="modal-toggle-group">
-                <button id="tabLoginBtn" onclick="setAuthMode('login')" class="modal-toggle-btn">Sign In</button>
-                <button id="tabRegisterBtn" onclick="setAuthMode('register')" class="modal-toggle-btn">Register</button>
+                <button type="button" id="tabLoginBtn" onclick="setAuthMode('login')" class="modal-toggle-btn active">
+                    Sign In
+                </button>
+                <button type="button" id="tabRegisterBtn" onclick="setAuthMode('register')" class="modal-toggle-btn">
+                    Create Account
+                </button>
             </div>
 
             <form id="authForm" onsubmit="handleAuthSubmit(event)">
                 <div id="registerFields" style="display:none;" class="auth-input-group">
-                    <input type="text" id="authFullName" placeholder="Full Name" class="auth-field" />
+                    <input type="text" id="authFullName" placeholder="Full Name (e.g. Jane Doe)" class="auth-field" />
+                    <input type="text" id="authFFN" placeholder="Asante Rewards / Frequent Flyer No. (Optional)" class="auth-field" />
                 </div>
 
                 <div class="auth-input-group">
-                    <input type="text" id="authIdentifier" placeholder="Email Address or Staff ID" required class="auth-field" />
+                    <input type="text" id="authIdentifier" placeholder="Email Address" required class="auth-field" />
                     <input type="password" id="authPassword" placeholder="Password" required class="auth-field" />
                 </div>
 
-                <button type="submit" id="authSubmitBtn" class="auth-submit-btn">Sign In</button>
+                <div id="authErrorBox" class="auth-error-msg"></div>
+
+                <button type="submit" id="authSubmitBtn" class="auth-submit-btn">
+                    Sign In to Assistant
+                </button>
             </form>
         </div>
     </div>
 
+    <!-- =========================================================
+         2. MAIN CHATBOT WORKSPACE (REVEALED AFTER LOGIN)
+         ========================================================= -->
+    <div id="appWorkspace">
+        <header>
+            <div class="brand-container">
+                <div class="kq-logo">KQ</div>
+                <div>
+                    <div class="brand-title">Kenya Airways</div>
+                    <div class="brand-subtitle">The Pride of Africa — AI Assistant</div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <div id="roleIndicatorBadge"></div>
+                <div class="user-pill">
+                    👤 <span id="loggedInUserName">Guest</span>
+                </div>
+                <button onclick="logoutUser()" class="logout-btn">Sign Out</button>
+            </div>
+        </header>
+
+        <!-- Role Switcher Tabs -->
+        <div class="tab-switcher-container">
+            <div class="tab-group">
+                <button class="tab-btn active" data-role="passenger" onclick="switchTab('passenger')">
+                    ✈️ Passenger Support
+                </button>
+                <button class="tab-btn" data-role="staff" onclick="switchTab('staff')">
+                    🛡️ Internal Staff Ops
+                </button>
+            </div>
+        </div>
+
+        <main>
+            <!-- Passenger Chat Panel -->
+            <div id="passengerPanel" class="chat-panel active">
+                <div class="message-row assistant">
+                    <div class="bubble" id="passengerWelcomeMsg">
+                        Jambo! 👋 Welcome to Kenya Airways Customer Care. How can I assist you with your flights, baggage allowance, or bookings today?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Chat Panel -->
+            <div id="staffPanel" class="chat-panel">
+                <div class="staff-auth-banner">
+                    <div id="authStatusText" class="verified-badge">
+                        <span>⚠️ Unverified Staff Session</span>
+                    </div>
+                    <div class="staff-auth-inputs">
+                        <input type="text" id="staffIdInput" class="staff-id-input" placeholder="e.g. KQ-8842" />
+                        <button class="auth-btn" onclick="verifyStaffId()">Verify ID</button>
+                    </div>
+                </div>
+
+                <div class="message-row assistant">
+                    <div class="bubble" id="staffGreeting">
+                        Staff Ops Mode Active. 🔒 Please verify your Staff ID above to access shift rosters, ground schedules, and internal duty assignments.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Suggestions Chips -->
+            <div class="suggestions-bar" id="suggestionsContainer"></div>
+
+            <!-- Input Box Area -->
+            <div class="input-area">
+                <input type="text" id="userInput" class="chat-input" placeholder="Ask about baggage, flight status, bookings..." onkeypress="handleKeyPress(event)" />
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
+            </div>
+        </main>
+    </div>
+
     <script>
         let currentRole = 'passenger';
-        let verifiedStaffId = null;
+        let gateRole = 'passenger';
         let authMode = 'login';
+        let verifiedStaffId = null;
         let currentUser = null;
 
         const suggestions = {
@@ -612,50 +721,73 @@
             ]
         };
 
-        function openAuthModal() {
-            document.getElementById('authModal').style.display = 'flex';
-            setAuthMode('login');
-        }
-
-        function closeAuthModal() {
-            document.getElementById('authModal').style.display = 'none';
+        // --- Gatekeeper Auth Logic ---
+        function setGateRole(role) {
+            gateRole = role;
+            document.querySelectorAll('.gate-role-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-role') === role);
+            });
+            updateGateUI();
         }
 
         function setAuthMode(mode) {
             authMode = mode;
-            const accentGradient = currentRole === 'passenger' 
-                ? 'linear-gradient(135deg, #C8102E, #9E0B22)' 
+            document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+            document.getElementById('tabRegisterBtn').classList.toggle('active', mode === 'register');
+            updateGateUI();
+        }
+
+        function updateGateUI() {
+            const errorBox = document.getElementById('authErrorBox');
+            errorBox.style.display = 'none';
+
+            const accentGradient = gateRole === 'passenger'
+                ? 'linear-gradient(135deg, #C8102E, #9E0B22)'
                 : 'linear-gradient(135deg, #2563EB, #1E40AF)';
-            
-            document.getElementById('tabLoginBtn').style.background = mode === 'login' ? accentGradient : 'transparent';
-            document.getElementById('tabLoginBtn').style.color = mode === 'login' ? '#FFF' : '#8B949E';
-            
-            document.getElementById('tabRegisterBtn').style.background = mode === 'register' ? accentGradient : 'transparent';
-            document.getElementById('tabRegisterBtn').style.color = mode === 'register' ? '#FFF' : '#8B949E';
-            
-            document.getElementById('registerFields').style.display = mode === 'register' ? 'flex' : 'none';
-            document.getElementById('authSubmitBtn').style.background = accentGradient;
-            document.getElementById('authSubmitBtn').innerText = mode === 'login' ? 'Sign In' : 'Create Account';
-            
-            const titlePrefix = currentRole === 'passenger' ? 'Passenger' : 'Staff Ops';
-            document.getElementById('authModalTitle').innerText = `${titlePrefix} — ${mode === 'login' ? 'Sign In' : 'Register'}`;
-            document.getElementById('authIdentifier').placeholder = currentRole === 'passenger' ? 'Email Address' : 'Staff ID (e.g. KQ-8842)';
+
+            const regFields = document.getElementById('registerFields');
+            const ffnField = document.getElementById('authFFN');
+            const fullNameField = document.getElementById('authFullName');
+
+            if (authMode === 'register') {
+                regFields.style.display = 'flex';
+                fullNameField.required = true;
+                ffnField.style.display = gateRole === 'passenger' ? 'block' : 'none';
+            } else {
+                regFields.style.display = 'none';
+                fullNameField.required = false;
+            }
+
+            const submitBtn = document.getElementById('authSubmitBtn');
+            submitBtn.style.background = accentGradient;
+            submitBtn.innerText = authMode === 'login'
+                ? `Sign In as ${gateRole === 'passenger' ? 'Passenger' : 'Staff'}`
+                : `Register ${gateRole === 'passenger' ? 'Passenger' : 'Staff'} Account`;
+
+            document.getElementById('authIdentifier').placeholder = gateRole === 'passenger'
+                ? 'Email Address (e.g. passenger@example.com)'
+                : 'Staff ID (e.g. KQ-8842)';
         }
 
         async function handleAuthSubmit(e) {
             e.preventDefault();
+            const errorBox = document.getElementById('authErrorBox');
+            errorBox.style.display = 'none';
+
             const identifier = document.getElementById('authIdentifier').value.trim();
             const password = document.getElementById('authPassword').value.trim();
             const fullName = document.getElementById('authFullName').value.trim();
+            const ffn = document.getElementById('authFFN').value.trim();
 
             const endpoint = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
-            const payload = { 
-                role: currentRole, 
-                identifier: identifier, 
-                password: password, 
+            const payload = {
+                role: gateRole,
+                identifier: identifier,
+                password: password,
                 full_name: fullName,
-                email: currentRole === 'passenger' ? identifier : null,
-                staff_id: currentRole === 'staff' ? identifier : null
+                email: gateRole === 'passenger' ? identifier : null,
+                staff_id: gateRole === 'staff' ? identifier : null,
+                frequent_flyer_number: ffn || null
             };
 
             try {
@@ -667,24 +799,51 @@
                 const data = await res.json();
 
                 if (res.ok) {
-                    alert(data.message || `Welcome, ${data.name}!`);
-                    currentUser = data.name;
-                    document.getElementById('authBtnText').innerText = currentUser;
-                    
-                    if (currentRole === 'staff') {
-                        verifiedStaffId = data.identifier || identifier.toUpperCase();
-                        document.getElementById('staffIdInput').value = verifiedStaffId;
-                        document.getElementById('authStatusText').innerHTML = `<span style="color: var(--success-green)">✅ Verified Staff ID: <strong>${verifiedStaffId}</strong></span>`;
-                    }
-                    closeAuthModal();
+                    unlockWorkspace(data.name || fullName, gateRole, data.identifier || identifier);
                 } else {
-                    alert(data.detail || "Authentication failed.");
+                    errorBox.innerText = data.detail || "Authentication failed. Please check your credentials.";
+                    errorBox.style.display = 'block';
                 }
             } catch (err) {
-                alert("Server connection error.");
+                errorBox.innerText = "Unable to connect to the authentication server.";
+                errorBox.style.display = 'block';
             }
         }
 
+        function unlockWorkspace(userName, role, identifier) {
+            currentUser = userName;
+            document.getElementById('loggedInUserName').innerText = userName;
+
+            // Personalize greeting
+            document.getElementById('passengerWelcomeMsg').innerText =
+                `Jambo ${userName}! 👋 Welcome to Kenya Airways Customer Care. How can I assist you with your flights, baggage allowance, or bookings today?`;
+
+            // Switch to the role they logged in with
+            switchTab(role);
+
+            if (role === 'staff') {
+                verifiedStaffId = identifier.toUpperCase();
+                document.getElementById('staffIdInput').value = verifiedStaffId;
+                document.getElementById('authStatusText').innerHTML =
+                    `<span style="color: var(--success-green)">✅ Verified Staff ID: <strong>${verifiedStaffId}</strong></span>`;
+            }
+
+            // Hide Gatekeeper and reveal Workspace
+            document.getElementById('authGateScreen').classList.add('hidden');
+            document.getElementById('appWorkspace').classList.add('unlocked');
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            verifiedStaffId = null;
+            document.getElementById('authForm').reset();
+            document.getElementById('authStatusText').innerHTML = `<span>⚠️ Unverified Staff Session</span>`;
+            document.getElementById('staffIdInput').value = '';
+            document.getElementById('appWorkspace').classList.remove('unlocked');
+            document.getElementById('authGateScreen').classList.remove('hidden');
+        }
+
+        // --- Chat & Tab Logic ---
         function verifyStaffId() {
             const idInput = document.getElementById('staffIdInput').value.trim().toUpperCase();
             if (!idInput) {
@@ -693,8 +852,8 @@
             }
 
             verifiedStaffId = idInput;
-            const statusEl = document.getElementById('authStatusText');
-            statusEl.innerHTML = `<span style="color: var(--success-green)">✅ Verified Staff ID: <strong>${verifiedStaffId}</strong></span>`;
+            document.getElementById('authStatusText').innerHTML =
+                `<span style="color: var(--success-green)">✅ Verified Staff ID: <strong>${verifiedStaffId}</strong></span>`;
 
             const staffPanel = document.getElementById('staffPanel');
             const botMsgDiv = document.createElement('div');
@@ -758,11 +917,16 @@
             const query = inputEl.value.trim();
             if (!query) return;
 
-            const activePanel = currentRole === 'passenger' 
-                ? document.getElementById('passengerPanel') 
+            const activePanel = currentRole === 'passenger'
+                ? document.getElementById('passengerPanel')
                 : document.getElementById('staffPanel');
 
             if (currentRole === 'staff' && !verifiedStaffId && query.toLowerCase().includes('shift')) {
+                const userMsgDiv = document.createElement('div');
+                userMsgDiv.className = 'message-row user';
+                userMsgDiv.innerHTML = `<div class="bubble">${escapeHtml(query)}</div>`;
+                activePanel.appendChild(userMsgDiv);
+
                 const promptMsg = document.createElement('div');
                 promptMsg.className = 'message-row assistant';
                 promptMsg.innerHTML = `
@@ -770,12 +934,6 @@
                         🔑 <strong>Staff ID Required:</strong> Please enter and verify your Staff ID in the top banner above to retrieve your personal shift roster.
                     </div>
                 `;
-                
-                const userMsgDiv = document.createElement('div');
-                userMsgDiv.className = 'message-row user';
-                userMsgDiv.innerHTML = `<div class="bubble">${escapeHtml(query)}</div>`;
-                activePanel.appendChild(userMsgDiv);
-                
                 activePanel.appendChild(promptMsg);
                 inputEl.value = '';
                 activePanel.scrollTop = activePanel.scrollHeight;
@@ -792,37 +950,28 @@
 
             try {
                 const startTime = performance.now();
-                
                 const response = await fetch('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        message: query, 
+                    body: JSON.stringify({
+                        message: query,
                         role: currentRole,
-                        staff_id: verifiedStaffId 
+                        staff_id: verifiedStaffId
                     })
                 });
 
                 const latency = (performance.now() - startTime).toFixed(1);
-                let data;
-
-                if (response.ok) {
-                    data = await response.json();
-                } else {
-                    data = {
-                        response: "Something went wrong while communicating with the server.",
-                        intent_label: "error",
-                        confidence: 0.0
-                    };
-                }
+                const data = response.ok
+                    ? await response.json()
+                    : { response: "Something went wrong while communicating with the server.", intent_label: "error", confidence: 0.0 };
 
                 const botMsgDiv = document.createElement('div');
                 botMsgDiv.className = 'message-row assistant';
                 botMsgDiv.innerHTML = `
                     <div class="bubble">${data.response || data.message}</div>
                     <div class="telemetry-tag">
-                        Intent: <span>${data.intent_label || data.intent || 'N/A'}</span> | 
-                        Confidence: <span>${((data.confidence || 0) * 100).toFixed(0)}%</span> | 
+                        Intent: <span>${data.intent_label || data.intent || 'N/A'}</span> |
+                        Confidence: <span>${((data.confidence || 0) * 100).toFixed(0)}%</span> |
                         Latency: <span>${latency}ms</span>
                     </div>
                 `;
